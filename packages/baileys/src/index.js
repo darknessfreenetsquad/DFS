@@ -32,8 +32,10 @@ class BaileysAdapter extends EventEmitter {
       }
     };
     this._onConnection = update => {
-      const state = update?.connection;
-      if (state) this.emit('connection.update', { state });
+      const connection = update?.connection;
+      if (connection === 'open') this.emit('connection.update', { state: 'connected' });
+      else if (connection === 'close') this.emit('connection.update', { state: 'disconnected' });
+      else if (connection === 'connecting') this.emit('connection.update', { state: 'connecting' });
       if (update?.qr) this.emit('qr', update.qr);
     };
   }
@@ -48,7 +50,7 @@ class BaileysAdapter extends EventEmitter {
       }
       this.bound = true;
     }
-    return this;
+    return { connected: Boolean(this.socket.user) };
   }
 
   async disconnect(options = {}) {
