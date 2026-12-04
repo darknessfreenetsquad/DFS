@@ -1,0 +1,22 @@
+{
+  "name": "@dfs/core",
+  "version": "0.1.0",
+  "description": "Platform-neutral connection and messaging primitives for DFS WhatsApp tools.",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/errors.js"
+  },
+  "license": "MIT",
+  "keywords": ["dfs", "whatsapp", "bot", "messaging", "adapter"]
+}
