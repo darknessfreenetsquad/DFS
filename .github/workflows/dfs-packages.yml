@@ -1,0 +1,29 @@
+name: DFS package tests
+
+on:
+  push:
+    paths:
+      - "packages/**"
+      - ".github/workflows/dfs-packages.yml"
+  pull_request:
+    paths:
+      - "packages/**"
+      - ".github/workflows/dfs-packages.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [core, baileys]
+    defaults:
+      run:
+        working-directory: packages/${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - run: npm run check
