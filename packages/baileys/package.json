@@ -1,0 +1,28 @@
+{
+  "name": "@dfs/baileys",
+  "version": "0.1.0",
+  "description": "Baileys adapter for the platform-neutral DFS core.",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./src/index.js",
+      "default": "./src/index.js"
+    }
+  },
+  "peerDependencies": {
+    "@dfs/core": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@dfs/core": { "optional": false }
+  },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js"
+  },
+  "license": "MIT",
+  "keywords": ["dfs", "whatsapp", "baileys", "adapter"]
+}
