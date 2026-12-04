@@ -56,3 +56,17 @@ test('can explicitly close the socket when requested', async () => {
   await adapter.disconnect({ closeSocket: true });
   assert.equal(socket.closed, true);
 });
+
+test('normalizes Baileys open and close events', async () => {
+  const socket = makeSocket();
+  socket.user = undefined;
+  const adapter = new BaileysAdapter(socket);
+  const updates = [];
+  adapter.on('connection.update', update => updates.push(update.state));
+  const result = await adapter.connect();
+  assert.equal(result.connected, false);
+  socket.user = { id: '123@s.whatsapp.net' };
+  socket.ev.emit('connection.update', { connection: 'open' });
+  socket.ev.emit('connection.update', { connection: 'close' });
+  assert.deepEqual(updates, ['connected', 'disconnected']);
+});
