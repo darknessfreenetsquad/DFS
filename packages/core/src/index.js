@@ -70,7 +70,8 @@ class DFSClient extends EventEmitter {
     this.states.set(name, STATES.CONNECTING);
     this.emit('connection.update', { adapter: name, state: STATES.CONNECTING });
     try {
-      await adapter.connect(options);
+      const result = await adapter.connect(options);
+      if (result?.connected === false) return this;
       if (this.states.get(name) === STATES.CONNECTING) {
         this.states.set(name, STATES.CONNECTED);
         this.emit('connection.update', { adapter: name, state: STATES.CONNECTED });
