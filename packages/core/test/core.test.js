@@ -55,3 +55,16 @@ test('forwards adapter messages through the core event emitter', () => {
     assert.equal(event.message.id, 'm1');
   });
 });
+
+test('keeps an adapter connecting until it reports readiness', async () => {
+  class DelayedAdapter extends MockAdapter {
+    async connect() { return { connected: false }; }
+  }
+  const client = new DFSClient();
+  const adapter = new DelayedAdapter();
+  client.registerAdapter('delayed', adapter);
+  await client.connect('delayed');
+  assert.equal(client.getState('delayed'), STATES.CONNECTING);
+  adapter.emit('connection.update', { state: STATES.CONNECTED });
+  assert.equal(client.getState('delayed'), STATES.CONNECTED);
+});
