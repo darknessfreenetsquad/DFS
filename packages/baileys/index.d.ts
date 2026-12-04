@@ -20,7 +20,7 @@ export interface BaileysAdapterOptions {
 
 export class BaileysAdapter extends EventEmitter {
   constructor(socket: BaileysSocketLike, options?: BaileysAdapterOptions);
-  connect(): Promise<this>;
+  connect(): Promise<{ connected: boolean }>;
   disconnect(options?: { closeSocket?: boolean }): Promise<this>;
   sendMessage(chatId: string, content: unknown, options?: Record<string, unknown>): Promise<unknown>;
 }
