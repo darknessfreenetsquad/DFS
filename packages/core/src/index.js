@@ -47,6 +47,7 @@ class DFSClient extends EventEmitter {
 
     if (typeof adapter.on === 'function') {
       adapter.on('message', message => this.emit('message', { adapter: name, message }));
+      adapter.on('qr', qr => this.emit('qr', { adapter: name, qr }));
       adapter.on('connection.update', update => {
         this.states.set(name, update.state || this.states.get(name));
         this.emit('connection.update', { adapter: name, ...update });
@@ -89,10 +90,16 @@ class DFSClient extends EventEmitter {
     if (!adapter) throw new AdapterNotFoundError(name);
     this.states.set(name, STATES.DISCONNECTING);
     this.emit('connection.update', { adapter: name, state: STATES.DISCONNECTING });
-    await adapter.disconnect(options);
-    this.states.set(name, STATES.DISCONNECTED);
-    this.emit('connection.update', { adapter: name, state: STATES.DISCONNECTED });
-    return this;
+    try {
+      await adapter.disconnect(options);
+      this.states.set(name, STATES.DISCONNECTED);
+      this.emit('connection.update', { adapter: name, state: STATES.DISCONNECTED });
+      return this;
+    } catch (error) {
+      this.states.set(name, STATES.DISCONNECTED);
+      this.emit('connection.update', { adapter: name, state: STATES.DISCONNECTED, error });
+      throw error;
+    }
   }
 
   async sendMessage(name, chatId, content, options = {}) {
